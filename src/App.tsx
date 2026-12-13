@@ -1,20 +1,54 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { useState } from 'react';
+import { SearchBar } from './components/SearchBar';
+import { WeatherCard } from './components/WeatherCard';
+import SavedLocations from './components/SavedLocations';
+import ErrorBoundary from './components/ErrorBoundary';
+import ErrorTrigger from './components/ErrorTrigger';
+
+import type { Units } from './types/weather';
+
+import useSavedLocations from './hooks/useSavedLocations';
+import useWeatherSearch from './hooks/useWeatherSearch';
+
 export function App() {
+  const [units, setUnits] = useState<Units>('metric');
+  const [searchQuery, setSearchQuery] = useState<{ city: string; units: Units } | null>(null);
+  const { status, error, currentWeather } = useWeatherSearch(searchQuery);
+  const { savedLocations, handleSave, handleRemove, handleRefetch } = useSavedLocations();
+  const [shouldThrow, setShouldThrow] = useState(false);
+
+  const isSaved = currentWeather
+    ? savedLocations.some(
+        (location) => location.id === `${currentWeather.latitude},${currentWeather.longitude}`,
+      )
+    : false;
+
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <ErrorBoundary onReset={() => setShouldThrow(false)}>
+      <ErrorTrigger shouldThrow={shouldThrow} />
+      <div>
+        <h1>Weather App</h1>
+        <SearchBar
+          units={units}
+          onUnitsChange={setUnits}
+          onSearch={(searchedCity) => setSearchQuery({ city: searchedCity, units })}
+        />
+        <WeatherCard
+          status={status}
+          error={error}
+          result={currentWeather}
+          onSave={handleSave}
+          isSaved={isSaved}
+        />
+        <SavedLocations
+          locations={savedLocations}
+          onRefetch={handleRefetch}
+          onRemove={handleRemove}
+        />
+        <button type="button" onClick={() => setShouldThrow(true)}>
+          Trigger Error
+        </button>
+      </div>
+    </ErrorBoundary>
   );
 }
