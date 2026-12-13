@@ -3,11 +3,13 @@ export type Status = 'idle' | 'loading' | 'success' | 'error';
 export type Coordinates = { name: string; latitude: number; longitude: number };
 export type Weather = { tempC: number; code: number; fetchedAt: number }
 
-interface GeocodingResponse {
+export interface GeocodingResponse {
   results?: Coordinates[];
 }
 
-interface ForecastResponse {
+export interface WeatherResult { name: string; latitude: number; longitude: number; units: Units; weather: Weather; }
+
+export interface ForecastResponse {
   current: {
     temperature_2m: number;
     weather_code: number;

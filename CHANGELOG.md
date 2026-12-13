@@ -23,3 +23,11 @@
 - **Decision & justification:** Chose `AbortController` ("it cancels outdated network requests").
 - **Concepts explained:** Why `useEffect` cleanup prevents race conditions and stale state updates.
 - **TODO:** Finish `src/api/weather.ts` (geocoding + forecast with `AbortSignal`), build `WeatherCard`, and wire `useEffect` fetching in `App.tsx`.
+
+## 2026-12-13 — State management for saved locations (`useState` vs `useReducer`)
+
+- **Did:** Selected `useReducer` for the saved-locations collection and per-item fetch lifecycle (`idle → loading → success/error`).
+- **Options considered:** `useState<SavedLocation[]>` vs. `useReducer` (criteria: keeping add/remove/refetch consistent, expressing per-item lifecycle transitions, unit-testing update logic in isolation; reading: `docs/hooks.md` → `useState` and `useReducer`).
+- **Decision & justification:** Declined by student — chose `useReducer` ("option b i guess") but gave no reason. Justification still owed.
+- **Concepts explained:** Pure reducer functions `(state, action) => newState` and action-based transitions.
+- **TODO:** Build the saved-locations reducer, `SavedLocations` component, "Add to saved" button on `WeatherCard`, and per-item refetch via `useEffect`.

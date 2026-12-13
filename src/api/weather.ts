@@ -1,5 +1,6 @@
 import type { Coordinates, Weather } from "../types/weather";
-
+import type { GeocodingResponse } from "../types/weather";
+import type { ForecastResponse } from "../types/weather";
 
 export async function geocodeCity(
     city: string,
@@ -20,7 +21,7 @@ export async function geocodeCity(
     }
 
     // 4. Convert response to JSON
-    const data = await response.json();
+    const data = (await response.json()) as GeocodingResponse;
 
     // 5. Check if city was found
     if (!data.results?.length) {
@@ -64,7 +65,7 @@ export async function fetchWeather(
     }
 
     // 5. Parse JSON
-    const data = await response.json();
+    const data = (await response.json()) as ForecastResponse;
 
     // 6. Return weather in the required format
     return {
