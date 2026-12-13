@@ -15,3 +15,11 @@
 - **Decision & justification:** Chose grouped by role inside `src/` ("it seems pretty simple to work with and I used it before in projects").
 - **Concepts explained:** How Vite (`src/main.tsx`) and `tsconfig.json` (`include: ["src", ...]`) scope app source files inside `src/`.
 - **TODO:** Create `SearchBar` in `src/components/` and inspect Open-Meteo geocoding + forecast endpoints.
+
+## 2026-12-13 — `useEffect` cleanup for weather fetching
+
+- **Did:** Decided how `useEffect` data fetches will clean up in-flight requests.
+- **Options considered:** `AbortController` (`signal` + `controller.abort()`) vs. `ignore` boolean flag in cleanup (criteria: handling fast consecutive searches, cancelling network requests vs. ignoring stale responses, preventing state updates after unmount; reading: `docs/hooks.md` → `useEffect`).
+- **Decision & justification:** Chose `AbortController` ("it cancels outdated network requests").
+- **Concepts explained:** Why `useEffect` cleanup prevents race conditions and stale state updates.
+- **TODO:** Finish `src/api/weather.ts` (geocoding + forecast with `AbortSignal`), build `WeatherCard`, and wire `useEffect` fetching in `App.tsx`.
