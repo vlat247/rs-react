@@ -39,3 +39,19 @@
 - **Decision & justification:** Chose Option B — extract `useLocalStorage<T>` and the fetching/locations logic into custom hooks ("to simplify our `App.tsx`").
 - **Concepts explained:** Separating stateful side-effect logic into custom hooks vs. keeping UI layout in components.
 - **TODO:** Implement `src/hooks/useLocalStorage.ts`, extract `useWeatherSearch` / `useSavedLocations`, and wire persistence into `App.tsx`.
+
+## 2026-12-14 — Error Boundary design (placement, fallback, logging)
+
+- **Did:** Decided the Error Boundary architecture for Feature 7.
+- **Options considered:** Wrap whole dashboard vs. specific subtree; "Try again" reset button vs. full page reload; developer console logging vs. user-facing fallback message (reading: `docs/README.md` → Error Boundary).
+- **Decision & justification:** Wrap the whole dashboard ("better to see a consistent fallback than a partially broken interface"), show a simple user message with a "Try again" reset button, and log technical error details to the console in `componentDidCatch`.
+- **Concepts explained:** Why Error Boundaries are class components and only catch render/lifecycle errors (not event-handler throws directly).
+- **TODO:** Implement `src/components/ErrorBoundary.tsx`, add a test-trigger button in the dashboard, and move to Feature 8 (unit tests).
+
+## 2026-12-14 — Testing strategy (behavior vs. implementation & network mocking)
+
+- **Did:** Decided the unit-testing approach for Feature 8 (Vitest + React Testing Library).
+- **Options considered:** Testing user-visible behavior vs. internal implementation details; mocking network via `vi.mock` vs. `vi.spyOn(globalThis, 'fetch')` vs. MSW (reading: `docs/README.md` → Vitest & React Testing Library).
+- **Decision & justification:** Declined by student — chose behavior-focused tests and `vi.mock`, but gave no reason. Justification still owed.
+- **Concepts explained:** Querying by role/text/label with RTL + `userEvent` and keeping tests isolated from real network calls.
+- **TODO:** Format files (`oxfmt`), add any final styling, deploy the app, and open a PR into `functional-components`.

@@ -1,5 +1,4 @@
-
-import type { SavedLocation } from "../types/weather";
+import type { SavedLocation } from '../types/weather';
 
 interface SavedLocationsProps {
   locations: SavedLocation[];
@@ -7,11 +6,7 @@ interface SavedLocationsProps {
   onRemove: (id: string) => void;
 }
 
-function SavedLocations({
-  locations,
-  onRefetch,
-  onRemove,
-}: SavedLocationsProps) {
+function SavedLocations({ locations, onRefetch, onRemove }: SavedLocationsProps) {
   if (locations.length === 0) {
     return <p>No saved locations yet.</p>;
   }
@@ -23,46 +18,38 @@ function SavedLocations({
       <ul>
         {locations.map((location) => {
           const temperature = location.weather
-            ? location.units === "metric"
+            ? location.units === 'metric'
               ? location.weather.tempC
               : (location.weather.tempC * 9) / 5 + 32
             : null;
 
-          const unit =
-            location.units === "metric" ? "°C" : "°F";
+          const unit = location.units === 'metric' ? '°C' : '°F';
 
           return (
             <li key={location.id}>
               <h3>{location.name}</h3>
 
-              {location.status === "loading" && (
-                <p>Updating weather...</p>
-              )}
+              {location.status === 'loading' && <p>Updating weather...</p>}
 
-              {location.status === "error" && (
-                <p role="alert">
-                  {location.error ?? "Failed to fetch weather"}
-                </p>
+              {location.status === 'error' && (
+                <p role="alert">{location.error ?? 'Failed to fetch weather'}</p>
               )}
 
               {temperature !== null && (
                 <p>
-                  {temperature.toFixed(1)}{unit}
+                  {temperature.toFixed(1)}
+                  {unit}
                 </p>
               )}
 
               <button
                 onClick={() => onRefetch(location.id)}
-                disabled={location.status === "loading"}
+                disabled={location.status === 'loading'}
               >
                 Refetch
               </button>
 
-              <button
-                onClick={() => onRemove(location.id)}
-              >
-                Remove
-              </button>
+              <button onClick={() => onRemove(location.id)}>Remove</button>
             </li>
           );
         })}

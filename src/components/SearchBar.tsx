@@ -1,47 +1,46 @@
-import { useState } from "react";
+import { useState } from 'react';
 
 type SearchBarProps = {
-    units: "metric" | "imperial";
-    onUnitsChange: (unit: "metric" | "imperial") => void;
-    onSearch: (city: string) => void;
+  units: 'metric' | 'imperial';
+  onUnitsChange: (unit: 'metric' | 'imperial') => void;
+  onSearch: (city: string) => void;
 };
 
 export function SearchBar({ units, onUnitsChange, onSearch }: SearchBarProps) {
-    const [city, setCity] = useState("");
+  const [city, setCity] = useState('');
 
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
 
-    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-        e.preventDefault();
+    if (!city.trim()) return;
 
-        if(!city.trim()) return;
+    onSearch(city.trim());
+  }
 
-        onSearch(city.trim());
-    }
+  return (
+    <form onSubmit={handleSubmit}>
+      <div>
+        <h2>SearchBar</h2>
 
-    return (
-        <form onSubmit={handleSubmit}>
-        <div>
-            <h2>SearchBar</h2>
+        <input
+          type="text"
+          value={city}
+          onChange={(e) => setCity(e.target.value)}
+          placeholder="Enter city name"
+        />
 
-            <input
-                type="text"
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                placeholder="Enter city name"
-            />
+        <select
+          value={units}
+          onChange={(e) => onUnitsChange(e.target.value === 'imperial' ? 'imperial' : 'metric')}
+        >
+          <option value="metric">Celsius</option>
+          <option value="imperial">Fahrenheit</option>
+        </select>
 
-            <select
-                value={units}
-                onChange={(e) => onUnitsChange(e.target.value === 'imperial' ? 'imperial' : 'metric')}
-            >
-                <option value="metric">Celsius</option>
-                <option value="imperial">Fahrenheit</option>
-            </select>
+        <button type="submit">Search</button>
 
-            <button type="submit">Search</button>
-
-            <p>City: {city}</p>
-        </div>
-        </form>
-    );
+        <p>City: {city}</p>
+      </div>
+    </form>
+  );
 }
