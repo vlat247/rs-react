@@ -1,7 +1,20 @@
-type Units = 'metric' | 'imperial';
-type Status = 'idle' | 'loading' | 'success' | 'error';
+export type Units = 'metric' | 'imperial';
+export type Status = 'idle' | 'loading' | 'success' | 'error';
+export type Coordinates = { name: string; latitude: number; longitude: number };
+export type Weather = { tempC: number; code: number; fetchedAt: number }
 
-interface SavedLocation {
+interface GeocodingResponse {
+  results?: Coordinates[];
+}
+
+interface ForecastResponse {
+  current: {
+    temperature_2m: number;
+    weather_code: number;
+  };
+}
+
+export interface SavedLocation {
   id: string;
   name: string;
   latitude: number;
