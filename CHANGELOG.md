@@ -1,1 +1,17 @@
 # Decision log — Weather Dashboard (Task 1)
+
+## 2026-12-13 — Initial architecture: state placement and weather data source
+
+- **Did:** Agreed on the 4-component layout (`SearchBar`, `WeatherCard`, `SavedLocations`, `ErrorBoundary`) and selected the initial architecture and data source.
+- **Options considered:** (1) State placement: keep shared state local in child components vs. lift shared state into `App` and pass values + callbacks down via props (criteria: which components produce vs. read data, sibling communication; reading: `docs/hooks.md` → `useState`). (2) Weather data source: Open-Meteo vs. another key-free public API vs. tiny local mock (criteria: live two-step geocoding + forecast vs. offline deterministic mock).
+- **Decision & justification:** (1) Chose lifting shared state into `App` and passing down via props ("keep units in app provides same data for search bar and weather card"). (2) Chose Open-Meteo because `docs/TASK.md` recommends it as a key-free public API.
+- **Concepts explained:** Components, props vs. state, and one-way parent-to-child data flow.
+- **TODO:** Grab Open-Meteo geocoding + forecast API endpoints; implement `SearchBar` (Feature 2); decide on `useState` vs. `useReducer` for saved locations before Feature 4.
+
+## 2026-12-13 — `src/` folder structure
+
+- **Did:** Decided how to organize files inside `src/` (`components/`, `hooks/`, `api/` or `services/`, `types/`).
+- **Options considered:** Flat inside `src/` vs. grouped by role/layer vs. grouped by feature (criteria: ease of navigating ~4 components, hooks, API helper, and tests without clutter).
+- **Decision & justification:** Chose grouped by role inside `src/` ("it seems pretty simple to work with and I used it before in projects").
+- **Concepts explained:** How Vite (`src/main.tsx`) and `tsconfig.json` (`include: ["src", ...]`) scope app source files inside `src/`.
+- **TODO:** Create `SearchBar` in `src/components/` and inspect Open-Meteo geocoding + forecast endpoints.
