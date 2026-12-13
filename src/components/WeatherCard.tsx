@@ -3,9 +3,11 @@ interface WeatherCardProps {
   status: Status;
   error: string | null;
   result: WeatherResult | null;
+  onSave: (weather: WeatherResult) => void;
+  isSaved?: boolean;
 }
 
-export function WeatherCard({status, error, result}: WeatherCardProps) {
+export function WeatherCard({status, error, result, onSave, isSaved = false}: WeatherCardProps) {
     if (status === "loading") {
         return <p>Loading weather...</p>;
     }
@@ -24,6 +26,12 @@ export function WeatherCard({status, error, result}: WeatherCardProps) {
                 <h2>{result.name}</h2>
                 <p>{temperature}°{result.units === "metric" ? "C" : "F"}</p>
                 <p>{result.weather.code}</p>
+                <button
+                    onClick={() => result && onSave(result)}
+                    disabled={isSaved}
+                >
+                    {isSaved ? "Saved" : "Save location"}
+                </button>
             </div>
         );
     }

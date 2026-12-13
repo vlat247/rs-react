@@ -28,6 +28,14 @@
 
 - **Did:** Selected `useReducer` for the saved-locations collection and per-item fetch lifecycle (`idle → loading → success/error`).
 - **Options considered:** `useState<SavedLocation[]>` vs. `useReducer` (criteria: keeping add/remove/refetch consistent, expressing per-item lifecycle transitions, unit-testing update logic in isolation; reading: `docs/hooks.md` → `useState` and `useReducer`).
-- **Decision & justification:** Declined by student — chose `useReducer` ("option b i guess") but gave no reason. Justification still owed.
+- **Decision & justification:** Chose `useReducer` ("saved locations have multiple state transitions").
 - **Concepts explained:** Pure reducer functions `(state, action) => newState` and action-based transitions.
 - **TODO:** Build the saved-locations reducer, `SavedLocations` component, "Add to saved" button on `WeatherCard`, and per-item refetch via `useEffect`.
+
+## 2026-12-13 — Custom-hook boundary (`useLocalStorage` and fetching hooks)
+
+- **Did:** Decided what stateful logic to extract into custom hooks in `src/hooks/`.
+- **Options considered:** Extract `useLocalStorage<T>` only vs. extract `useLocalStorage<T>` plus weather-search/saved-locations hooks (criteria: reusability, testability in isolation, keeping `App.tsx` concise; reading: `docs/hooks.md` → Custom Hooks).
+- **Decision & justification:** Chose Option B — extract `useLocalStorage<T>` and the fetching/locations logic into custom hooks ("to simplify our `App.tsx`").
+- **Concepts explained:** Separating stateful side-effect logic into custom hooks vs. keeping UI layout in components.
+- **TODO:** Implement `src/hooks/useLocalStorage.ts`, extract `useWeatherSearch` / `useSavedLocations`, and wire persistence into `App.tsx`.
