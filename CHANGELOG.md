@@ -63,3 +63,11 @@
 - **Decision & justification:** No new architectural decision this step — implemented and verified the logged E2E plan.
 - **Concepts explained:** Intercepting API calls in Playwright with `page.route` vs. hitting the live API, and SPA fallback configuration (`index.html`) for production deployment.
 - **TODO:** Run `pnpm format:fix`, deploy the app with SPA fallback configured, commit/push `routing_vlat247`, and open the PR into `routing` (not `main`) with the live link and RS School PR checklist.
+
+## 2026-12-22 — GitHub Pages deployment & SPA fallback configured
+
+- **Did:** Added `.github/workflows/deploy.yml` for GitHub Pages on `routing_vlat247`, configured `base: env.VITE_BASE_PATH || '/'` in `vite.config.ts` and `basepath: import.meta.env.BASE_URL` in `src/router.ts`, and added `cp dist/index.html dist/404.html` for SPA fallback on nested routes and reloads. Ran `pnpm format:fix` and verified all checks.
+- **Options considered:** GitHub Pages (overwriting Task 1 at `https://vlat247.github.io/rs-react/`) vs. Vercel or Netlify (separate URL).
+- **Decision & justification:** Chose GitHub Pages ("first one overwrite it").
+- **Concepts explained:** Why `basepath` and `VITE_BASE_PATH` must be scoped to the GitHub Pages build so local `pnpm test` and `pnpm e2e` continue running against `/`, and how `dist/404.html` enables SPA routing fallback on GitHub Pages.
+- **TODO:** Commit and push `routing_vlat247`, wait for the GitHub Pages deploy workflow to publish `https://vlat247.github.io/rs-react/`, and open the PR into `routing` (never `main`).

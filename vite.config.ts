@@ -14,37 +14,48 @@
  */
 /// <reference types="vitest/config" />
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [tanstackRouter({ target: 'react' }), react()],
-  test: {
-    globals: true,
-    environment: 'jsdom',
-    setupFiles: './vitest.setup.ts',
-    css: true,
-    // Vitest owns unit/component tests under src/; Playwright owns e2e/ (keep the globs separate).
-    include: ['src/**/*.{test,spec}.{ts,tsx}'],
-    coverage: {
-      provider: 'v8',
-      reporter: ['text', 'html'],
-      // Enforce the task's coverage bar (see TASK.md — statements >= 80%).
-      thresholds: {
-        statements: 80,
-        branches: 50,
-        functions: 50,
-        lines: 80,
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, '.', 'VITE_');
+
+  return {
+    base: env.VITE_BASE_PATH || '/',
+    plugins: [
+      tanstackRouter({
+        target: 'react',
+        routeFileIgnorePattern: '\\.test\\.tsx?$',
+      }),
+      react(),
+    ],
+    test: {
+      globals: true,
+      environment: 'jsdom',
+      setupFiles: './vitest.setup.ts',
+      css: true,
+      // Vitest owns unit/component tests under src/; Playwright owns e2e/ (keep the globs separate).
+      include: ['src/**/*.{test,spec}.{ts,tsx}'],
+      coverage: {
+        provider: 'v8',
+        reporter: ['text', 'html'],
+        // Enforce the task's coverage bar (see TASK.md — statements >= 80%).
+        thresholds: {
+          statements: 80,
+          branches: 50,
+          functions: 50,
+          lines: 80,
+        },
+        exclude: [
+          'src/main.tsx',
+          'src/vite-env.d.ts',
+          'src/routeTree.gen.ts',
+          'src/test-utils.tsx',
+          '**/*.config.*',
+          '**/*.test.{ts,tsx}',
+        ],
       },
-      exclude: [
-        'src/main.tsx',
-        'src/vite-env.d.ts',
-        'src/routeTree.gen.ts',
-        'src/test-utils.tsx',
-        '**/*.config.*',
-        '**/*.test.{ts,tsx}',
-      ],
     },
-  },
+  };
 });
