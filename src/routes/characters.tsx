@@ -1,24 +1,16 @@
-
-import {
-  createFileRoute,
-  Outlet,
-  redirect,
-} from '@tanstack/react-router'
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/characters')({
   validateSearch: (search: Record<string, unknown>) => {
-    const page = Number(search.page)
+    const page = Number(search.page);
 
     return {
-      page:
-        Number.isInteger(page) && page > 0
-          ? page
-          : 1,
+      page: Number.isInteger(page) && page > 0 ? page : 1,
 
       ...(typeof search.search === 'string' && search.search.trim()
         ? { search: search.search.trim() }
         : {}),
-    }
+    };
   },
 
   beforeLoad: ({ location, search }) => {
@@ -27,15 +19,15 @@ export const Route = createFileRoute('/characters')({
         to: '/characters',
         search,
         replace: true,
-      })
+      });
     }
   },
 
   component: CharactersLayout,
-})
+});
 
 function CharactersLayout() {
-  const { page, search } = Route.useSearch()
+  const { page, search } = Route.useSearch();
 
   return (
     <div>
@@ -46,5 +38,5 @@ function CharactersLayout() {
 
       <Outlet />
     </div>
-  )
+  );
 }
