@@ -55,3 +55,11 @@
 - **Decision & justification:** Chose inline role-based locators split into 4 journey specs ("getByRole() and getByLabel() keep tests readable, avoid unnecessary abstraction").
 - **Concepts explained:** `createMemoryHistory` + fresh `createRouter` per unit test, RTL async timing (`findBy*` vs. `findAllBy*` resolving on existing matches), and Playwright auto-waiting assertions against `pnpm build && pnpm preview`.
 - **TODO:** Write the 4 Playwright E2E specs in `e2e/`, remove `e2e/example.spec.ts`, verify `pnpm e2e` passes headlessly, and deploy with SPA fallback.
+
+## 2026-12-22 — Playwright E2E specs passing & final verification
+
+- **Did:** Removed `e2e/example.spec.ts` and added 4 Playwright E2E spec files (`pagination.spec.ts`, `character-details.spec.ts`, `search.spec.ts`, `navigation.spec.ts`) covering pagination, master-detail open/close, search + page reset, About navigation, and 404 recovery. Verified `pnpm e2e` (5/5 passed against `pnpm build && pnpm preview`), `pnpm coverage` (22/22 passed, 91.17% statements/lines, 87.5% branches, 87.87% functions), `pnpm lint` (0 errors), and `pnpm build`.
+- **Options considered:** All Task 2 decision points resolved and logged above (router choice, file-based setup, route loaders, Option A URL schema, `fetch`-spy unit test strategy, inline role-based Playwright E2E specs).
+- **Decision & justification:** No new architectural decision this step — implemented and verified the logged E2E plan.
+- **Concepts explained:** Intercepting API calls in Playwright with `page.route` vs. hitting the live API, and SPA fallback configuration (`index.html`) for production deployment.
+- **TODO:** Run `pnpm format:fix`, deploy the app with SPA fallback configured, commit/push `routing_vlat247`, and open the PR into `routing` (not `main`) with the live link and RS School PR checklist.
