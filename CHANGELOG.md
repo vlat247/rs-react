@@ -31,3 +31,19 @@
 - **Decision & justification:** Chose file-based routing ("less boiler plate and better organization"), Rick & Morty API, and paths `/characters?page={number}&search={query}`, `/characters/$id?page={number}&search={query}`, `/about`, plus 404 for unmatched routes.
 - **Concepts explained:** File-based vs. code-based routing in TanStack Router and mapping URL segments to nested routes.
 - **TODO:** Wire up TanStack Router Vite plugin + root layout (`__root.tsx`), confirm `/` redirect & default `?page=1` behavior, and build Slice 1 (navigation shell, About, 404, placeholder Characters route).
+
+## 2026-12-22 — Slice 1 complete & data fetching model (`loader` vs. `useEffect`)
+
+- **Did:** Implemented Slice 1 routes (`__root.tsx` with shared layout and 404 `notFoundComponent`, `index.tsx` redirect `/` → `/characters?page=1`, `about.tsx`, and `characters.tsx` with `validateSearch` + `<Outlet />`), wired `RouterProvider`, and decided on the data fetching model for Slice 2.
+- **Options considered:** TanStack Router route `loader` (`loaderDeps` + `loader` + `pendingComponent` / `errorComponent`) vs. component-level `useEffect` custom hook with `AbortController` (criteria: where loading/error UI appears in list and master-detail panel, caching & stale request handling, testability in Vitest/RTL; reading: TanStack Router Data Loading guide).
+- **Decision & justification:** Chose TanStack Router route `loader` ("beacuse characters data depends only on URL state").
+- **Concepts explained:** `validateSearch` + `beforeLoad` redirect normalization for keeping `?page=1` synced in the URL, and `loaderDeps` for declaring which search params trigger a route loader re-run.
+- **TODO:** Build the Rick & Morty API client (`src/services/characters.ts` or `src/api/characters.ts`) and implement Slice 2 (character list + URL-synced pagination + loading/empty/error states).
+
+## 2026-12-22 — Slices 2–4 implemented & Unit testing strategy (Vitest + RTL)
+
+- **Did:** Completed character list + URL-synced pagination (`src/api/characters.ts`, `CharacterList.tsx`, `Pagination.tsx`), master-detail nested route (`src/routes/characters.$id.tsx` + sticky grid layout in `src/styles.css`), and URL-synced search (`SearchBar.tsx` with `key={search ?? ''}` reset). Decided on the unit-testing network mocking strategy.
+- **Options considered:** Network mocking via `vi.mock('../api/characters')` vs. `vi.spyOn(globalThis, 'fetch')` vs. MSW (criteria: realism & coverage of API error/404 branches, setup/maintenance cost, testing user-visible behavior; reading: `docs/README.md` → Vitest & React Testing Library).
+- **Decision & justification:** Chose `vi.spyOn(globalThis, 'fetch')` ("it lets us test real api funciotns").
+- **Concepts explained:** `ErrorComponentProps` typing (`error: unknown`), TanStack Router `from` prop on `<Link>` for typed search-param preservation, and resetting child form state via `key` instead of `setState` inside `useEffect`.
+- **TODO:** Write Vitest + RTL unit tests covering routing, pagination, search, detail view, About, 404, and error/empty states; reach ≥ 80% statement/line coverage; then decide Playwright E2E structure.
