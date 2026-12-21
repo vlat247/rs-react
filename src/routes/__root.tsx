@@ -1,5 +1,4 @@
-
-import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
+import { createRootRoute, Link, Outlet } from '@tanstack/react-router';
 
 function RootLayout() {
   return (
@@ -18,7 +17,7 @@ function RootLayout() {
         <Outlet />
       </main>
     </>
-  )
+  );
 }
 
 function NotFound() {
@@ -30,10 +29,10 @@ function NotFound() {
         Back to characters
       </Link>
     </div>
-  )
+  );
 }
 
 export const Route = createRootRoute({
   component: RootLayout,
   notFoundComponent: NotFound,
-})
+});
