@@ -71,7 +71,6 @@ function ErrorDisplay({ error }: ErrorComponentProps) {
   );
 }
 
-
 function CharactersLayout() {
   const { page, search } = Route.useSearch();
   const { info, results } = Route.useLoaderData();
@@ -94,20 +93,13 @@ function CharactersLayout() {
     <div>
       <h1>Rick & Morty Characters</h1>
 
-      <SearchBar
-        initialQuery={search}
-        onSearch={handleSearch}
-      />
+      <SearchBar initialQuery={search} onSearch={handleSearch} />
 
       <div className="characters-layout">
         <section className="characters-list">
           <CharacterList characters={results} />
 
-          <Pagination
-            currentPage={page}
-            totalPages={info.pages}
-            search={search}
-          />
+          <Pagination currentPage={page} totalPages={info.pages} search={search} />
         </section>
 
         <Outlet />
@@ -115,4 +107,3 @@ function CharactersLayout() {
     </div>
   );
 }
-

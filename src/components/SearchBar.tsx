@@ -6,10 +6,7 @@ interface SearchBarProps {
   onSearch: (query: string) => void;
 }
 
-export function SearchBar({
-  initialQuery = '',
-  onSearch,
-}: SearchBarProps) {
+export function SearchBar({ initialQuery = '', onSearch }: SearchBarProps) {
   const [query, setQuery] = useState(initialQuery);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -24,9 +21,7 @@ export function SearchBar({
 
   return (
     <form onSubmit={handleSubmit}>
-      <label htmlFor="character-search">
-        Search characters
-      </label>
+      <label htmlFor="character-search">Search characters</label>
 
       <input
         id="character-search"
