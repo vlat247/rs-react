@@ -1,1 +1,33 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-21 — Router choice (React Router vs. TanStack Router)
+
+- **Did:** Selected React Router as the client-side router for the Character Catalog app.
+- **Options considered:** React Router (`react-router`) vs. TanStack Router (`@tanstack/react-router`) (criteria: API for nested layouts/params/search params, data-loading model, setup/learning curve, ecosystem pairing; reading: `docs/router.md` → _Getting Started_ / _API Reference_ and TanStack Router docs).
+- **Decision & justification:** Chose React Router ("because i need to use outlet, params").
+- **Concepts explained:** SPA client-side routing, URL as source of truth (path params vs. search params), nested routes and `<Outlet />`, unit vs. E2E testing overview.
+- **TODO:** Choose React Router mode (data vs. declarative), design the URL schema, and install `react-router`.
+
+## 2026-12-21 — Router choice revised to TanStack Router
+
+- **Did:** Reconsidered the router choice before installing packages and switched from React Router to TanStack Router (`@tanstack/react-router`).
+- **Options considered:** React Router (`react-router`) vs. TanStack Router (`@tanstack/react-router`) (criteria: API for nested layouts/params/search params, data-loading model, setup/learning curve, ecosystem pairing; reading: `docs/router.md` and TanStack Router official docs).
+- **Decision & justification:** Chose TanStack Router ("it looks simplier to me to work with and have better save checking" — type-safe checking). Note: React Router's data-vs-declarative decision is skipped because TanStack Router was chosen.
+- **Concepts explained:** Clarified that both React Router and TanStack Router support `<Outlet />` and params, and that Declarative vs. Data mode are two modes within React Router rather than separate libraries.
+- **TODO:** Decide on the URL schema (pagination, search, and detail item), confirm the data API, and choose code-based vs. file-based route setup for TanStack Router.
+
+## 2026-12-21 — URL schema (URL as the source of truth)
+
+- **Did:** Selected the URL schema using search params for pagination and search, plus a nested path param for the selected detail view.
+- **Options considered:** Option A — search params for page & search + nested path param for detail (`?page=2&search=rick`, `/characters/$id?page=2&search=rick`) vs. Option B — path params for page & detail + search param for search (`/page/$page`, `/page/$page/character/$id?search=rick`) (criteria: shareable/bookmarkable links, Back/Forward behavior, keeping URL & UI in sync, separating valid routes from 404; reading: TanStack Router Path Params & Search Params guides, `docs/router.md` → _Basic Routing_).
+- **Decision & justification:** Chose Option A ("because it keeps url semantic and shareable").
+- **Concepts explained:** How path params identify resources while search params carry pagination and filter state across nested routes.
+- **TODO:** Confirm data API, decide on TanStack Router route setup (code-based vs. file-based), sketch the component & route tree plan, and install `@tanstack/react-router`.
+
+## 2026-12-22 — Route setup style, data API, and concrete paths
+
+- **Did:** Selected file-based routing for TanStack Router, confirmed the Rick & Morty API, and mapped out concrete URL paths (`/characters`, `/characters/$id`, `/about`, and 404).
+- **Options considered:** Code-based routing (`createRootRoute`/`createRoute`) vs. File-based routing (`src/routes/` + `@tanstack/router-plugin`) (criteria: app size, Vite plugin/codegen setup, readability & testability; reading: TanStack Router Routing Concepts). Data API: Rick & Morty API vs. another key-free paginated API.
+- **Decision & justification:** Chose file-based routing ("less boiler plate and better organization"), Rick & Morty API, and paths `/characters?page={number}&search={query}`, `/characters/$id?page={number}&search={query}`, `/about`, plus 404 for unmatched routes.
+- **Concepts explained:** File-based vs. code-based routing in TanStack Router and mapping URL segments to nested routes.
+- **TODO:** Wire up TanStack Router Vite plugin + root layout (`__root.tsx`), confirm `/` redirect & default `?page=1` behavior, and build Slice 1 (navigation shell, About, 404, placeholder Characters route).
