@@ -1,4 +1,3 @@
-
 import { expect, test } from '@playwright/test';
 
 test('opens and closes character details beside the list', async ({ page }) => {
