@@ -47,3 +47,11 @@
 - **Decision & justification:** Chose `vi.spyOn(globalThis, 'fetch')` ("it lets us test real api funciotns").
 - **Concepts explained:** `ErrorComponentProps` typing (`error: unknown`), TanStack Router `from` prop on `<Link>` for typed search-param preservation, and resetting child form state via `key` instead of `setState` inside `useEffect`.
 - **TODO:** Write Vitest + RTL unit tests covering routing, pagination, search, detail view, About, 404, and error/empty states; reach ≥ 80% statement/line coverage; then decide Playwright E2E structure.
+
+## 2026-12-22 — Unit tests complete & Playwright E2E scope/structure
+
+- **Did:** Completed Vitest + RTL unit test suite across 8 test files (22/22 passing; 91.17% statements/lines, 87.5% branches, 87.87% functions). Decided on Playwright E2E scope and spec organization.
+- **Options considered:** Page Object Model (POM) helper vs. inline role-based locators split by journey across spec files (`e2e/pagination.spec.ts`, `e2e/character-details.spec.ts`, `e2e/search.spec.ts`, `e2e/navigation.spec.ts`) (criteria: spec size & reuse, maintainability, keeping E2E focused on user-visible behavior against the production build; reading: `docs/README.md` → Playwright docs & Page Object Models).
+- **Decision & justification:** Chose inline role-based locators split into 4 journey specs ("getByRole() and getByLabel() keep tests readable, avoid unnecessary abstraction").
+- **Concepts explained:** `createMemoryHistory` + fresh `createRouter` per unit test, RTL async timing (`findBy*` vs. `findAllBy*` resolving on existing matches), and Playwright auto-waiting assertions against `pnpm build && pnpm preview`.
+- **TODO:** Write the 4 Playwright E2E specs in `e2e/`, remove `e2e/example.spec.ts`, verify `pnpm e2e` passes headlessly, and deploy with SPA fallback.
